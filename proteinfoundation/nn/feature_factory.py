@@ -1504,7 +1504,7 @@ class RelativeResidueOrientationPairFeat(Feature):
         has_cb = atom_mask[:, :, 3]  # [b, n] boolean, indicates if corresponding
         pair_mask = mask[:, :, None] * mask[:, None, :]  # [b, n, n] boolean
         beta_carbon_pair_mask = (
-            has_cb[:, :, None] * has_cb[:, :, None]
+            has_cb[:, :, None] * has_cb[:, None, :]
         )  # [b, n, n] boolean
         pair_mask = pair_mask * beta_carbon_pair_mask  # [b, n, n]
 
